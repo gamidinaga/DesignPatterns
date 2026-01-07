@@ -1,0 +1,43 @@
+plugins {
+    id 'java'
+    id 'jacoco'
+    id 'application'   // <-- enables the application {} block
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // JUnit 5
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+}
+
+test {
+    useJUnitPlatform()
+    finalizedBy jacocoTestReport // run coverage report after tests
+}
+
+jacoco {
+    toolVersion = "0.8.11" // latest stable version
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17) // use Java 17
+    }
+}
+
+application {
+    // Define the main class for your app
+    mainClass = 'org.main.App'
+    //Replace with the actual package + class that has your public static void main(String[] args)
+}
