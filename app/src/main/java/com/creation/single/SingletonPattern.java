@@ -1,4 +1,4 @@
-package com.creation.patterns;
+package com.creation.single;
 
 // Singleton design pattern aim is to create only one object/instance in any case for class
 // it will make sure against

@@ -1,6 +1,6 @@
 package org.main;
 
-import com.creation.patterns.SingletonPattern;
+import com.creation.single.SingletonPattern;
 import org.junit.jupiter.api.*;
 
 import java.io.*;
